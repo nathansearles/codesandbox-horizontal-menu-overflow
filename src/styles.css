@@ -1,0 +1,179 @@
+:root {
+  --black: #0e0e0e;
+  --white: #fefefe;
+  --white-muted: #888;
+  --border-color: #444;
+  --control-button-size: 1.5rem;
+  --scroll-padding: 1.75rem;
+  --submenu-max-width: 800px;
+}
+
+* {
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
+    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+.app {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.container {
+  margin-block-start: 3rem;
+}
+
+.submenu {
+  position: relative;
+
+  /* Contain the submenu, remove to be full width */
+  background-color: #222;
+  overflow: hidden;
+  max-width: var(--submenu-max-width);
+  margin-inline: auto;
+  border-radius: 0.25rem;
+}
+
+.overflow {
+  position: relative;
+  z-index: 1;
+
+  /* Handle overflow */
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  /* Next/prev button padding */
+  scroll-padding-inline: var(--scroll-padding);
+
+  /* Handle scroll snapping */
+  /* overscroll-behavior-x: contain;*/
+  /* scroll-snap-type: x mandatory;  */
+}
+
+.overflow::-webkit-scrollbar {
+  /* Hide scrollbar */
+  inline-size: 0 !important;
+  display: none;
+}
+
+.submenu .wrapper {
+  /* Verticaly center */
+  display: flex;
+  align-items: center;
+
+  /* Right/left padding around list items */
+  padding-inline: 1rem;
+}
+
+.submenu nav {
+  position: relative;
+}
+
+.submenu nav ul {
+  /* Reset UL defaults */
+  list-style: none;
+  padding: 0;
+
+  /* Use gap for spacing between items  */
+  display: flex;
+  gap: 1rem;
+}
+
+.submenu nav ul li {
+  /* Set z-index to be above .submenu-underline  */
+  position: relative;
+  z-index: 1;
+  /* Handles scroll snap position */
+  /* scroll-snap-align: start; */
+}
+
+.submenu a {
+  /* Common link styling */
+  text-decoration: none;
+  color: var(--white-muted);
+  font-size: 0.825rem;
+  position: relative;
+  display: inline-block;
+  padding: 0.75rem 0.5rem;
+  border-radius: 0.25rem;
+  transition: color 0.15s ease-out;
+  /* Prevent text wrapping */
+  white-space: nowrap;
+}
+
+.submenu a:hover,
+.submenu a.selected {
+  color: var(--white);
+}
+
+/* Create an item underline */
+.submenu .item-underline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  z-index: 10;
+  background: var(--white);
+}
+
+/* Create a submenu underline that can be inset with left/right values */
+.submenu .submenu-underline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  z-index: 0;
+  background: var(--border-color);
+}
+
+/* Container to next/prev buttons */
+.submenu-controls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Button styles */
+.submenu-controls button {
+  pointer-events: all;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  background-color: var(--black);
+  color: var(--white);
+  border-radius: 0.25rem;
+  width: var(--control-button-size);
+  height: var(--control-button-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Postion right button to the right with slight inset */
+.button-right {
+  position: absolute;
+  right: 2px;
+  bottom: 0.5rem;
+}
+
+/* Postion left button to the left with slight inset */
+.button-left {
+  position: absolute;
+  left: 2px;
+  bottom: 0.5rem;
+}
